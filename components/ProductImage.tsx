@@ -1,10 +1,18 @@
+import Image from "next/image";
+
 type ProductImageProps = {
   src: string | null;
   alt: string;
   className?: string;
+  sizes?: string;
 };
 
-export function ProductImage({ src, alt, className = "" }: ProductImageProps) {
+export function ProductImage({
+  src,
+  alt,
+  className = "",
+  sizes = "96px",
+}: ProductImageProps) {
   if (!src) {
     return (
       <div
@@ -16,8 +24,8 @@ export function ProductImage({ src, alt, className = "" }: ProductImageProps) {
   }
 
   return (
-    // Laravel storage URLs are local; a plain img tag avoids remote image config issues.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} className={`object-cover ${className}`} />
+    <div className={`relative overflow-hidden ${className}`}>
+      <Image src={src} alt={alt} fill className="object-cover" sizes={sizes} />
+    </div>
   );
 }

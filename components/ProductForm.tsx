@@ -8,6 +8,7 @@ import type { ActionState, Category, Product } from "@/lib/types";
 import { useActionState } from "react";
 import { Alert } from "./Alert";
 import { FieldError } from "./FieldError";
+import { ProductImage } from "./ProductImage";
 
 const initialState: ActionState = {};
 
@@ -102,11 +103,18 @@ export function ProductForm({ categories, product }: ProductFormProps) {
 
       <label className="block text-sm text-stone-700">
         Image
+        {product ? (
+          <ProductImage
+            src={product.image_url}
+            alt={product.name}
+            className="mt-2 h-24 w-24 rounded-md"
+          />
+        ) : null}
         <input
           type="file"
           name="image"
           accept="image/jpeg,image/png,image/webp,image/jpg"
-          className="mt-1 w-full text-sm"
+          className="mt-2 w-full text-sm"
         />
         <FieldError messages={state.errors?.image} />
       </label>

@@ -54,6 +54,7 @@ export default async function ProductDetailPage({
           src={product.image_url}
           alt={product.name}
           className="h-80 w-full rounded-md"
+          sizes="(min-width: 1024px) 22rem, 100vw"
         />
 
         <div className="space-y-4">
